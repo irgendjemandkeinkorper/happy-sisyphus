@@ -1,0 +1,9 @@
+/*
+Theme Name: Happy Sisyphus
+Theme URI: https://github.com/irgendjemandkeinkorper/happy-sisyphus
+Author: Adam Roder
+Description: Passthrough theme. Serves the client-rendered React build (index.html + support.js + content/*.js) verbatim via index.php, bypassing the WordPress template hierarchy and loop. Not a block theme; not a classic content theme.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+*/
