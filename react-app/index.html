@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a1d12; --ink-soft:#5c4830; --ink-faint:#8b7455;
+  --gold:#a0711b; --gold-lit:#d9a83f; --rubric:#9c2b1a; --violet:#2f5b78; --stamp:#9c2b1a;
+  --manila:#ece0c4; --manila-2:#e4d6b4; --manila-3:#d6c39a;
+  --rule:rgba(42,29,18,.18); --rule-hard:rgba(42,29,18,.38);
+  --display:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --smallcaps:"IM Fell English SC","IM Fell English",Georgia,serif;
+  --body:"EB Garamond","Iowan Old Style",Georgia,serif;
+  --ui:"Inter",system-ui,-apple-system,sans-serif;
+}
+html[data-light="candle"]{--room:#0a0705;--room-ink:rgba(240,228,200,.80);--room-ink-strong:rgba(240,228,200,.94);--room-rule:rgba(217,168,63,.22);--sheet:#eadec2;--vig-o:1;--glow-o:1;--sheet-shadow:0 0 90px 20px rgba(255,183,92,.13),0 30px 70px rgba(0,0,0,.6)}
+html[data-light="lamp"]{--room:#1d160f;--room-ink:rgba(240,229,203,.84);--room-ink-strong:#f2e6cc;--room-rule:rgba(217,168,63,.3);--sheet:#efe4ca;--vig-o:.45;--glow-o:.5;--sheet-shadow:0 0 60px 8px rgba(255,196,110,.08),0 18px 40px rgba(0,0,0,.45)}
+html[data-light="day"]{--room:#d9caa6;--room-ink:#4c3a25;--room-ink-strong:#2a1d12;--room-rule:rgba(42,29,18,.3);--sheet:#f6eedb;--vig-o:0;--glow-o:0;--sheet-shadow:0 1px 0 rgba(42,29,18,.25);--gold-lit:#8a6116}
+html{scroll-behavior:smooth;background:var(--room)}
+body{margin:0;background:var(--room);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.66;-webkit-font-smoothing:antialiased;transition:background .5s ease}
+*{box-sizing:border-box}
+h1,h2,h3,h4,h5{margin:0;font-weight:400;line-height:1.2}
+p{margin:0}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--gold-lit)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:61;opacity:.34;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23g)' opacity='.14'/></svg>")}
+button[data-on="true"]{background:rgba(217,168,63,.14)!important;color:var(--gold-lit)!important}
+a[data-here="true"]{color:var(--room-ink-strong)!important;border-left:2px solid var(--gold-lit)!important}
+a[data-spy="true"]{color:var(--gold-lit)!important}
+[data-versal] p:first-of-type::first-letter{font-family:var(--display);float:left;font-size:3.5em;line-height:.82;margin:.06em .1em 0 0;color:var(--rubric);text-shadow:1px 1px 0 rgba(160,113,27,.35)}
+textarea::placeholder{color:var(--ink-faint);font-style:italic}
+a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold-lit);outline-offset:2px}
+@keyframes pu-flicker{0%,100%{opacity:calc(var(--glow-o) * 1)}22%{opacity:calc(var(--glow-o) * .86)}38%{opacity:calc(var(--glow-o) * 1.04)}54%{opacity:calc(var(--glow-o) * .8)}71%{opacity:calc(var(--glow-o) * .97)}}
+@keyframes pu-sway{0%,100%{transform:rotate(-2deg) scaleY(1)}45%{transform:rotate(3deg) scaleY(1.07)}70%{transform:rotate(-1deg) scaleY(.95)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.pu-chip + .pu-chip::before{content:"·";color:var(--gold);margin:0 2px;font-family:var(--display);font-size:1.2em}
+</style>
+</helmet>
+
+<div style="position:fixed;inset:-10vh -10vw;z-index:0;pointer-events:none;opacity:var(--glow-o);background:radial-gradient(50vmax 42vmax at 50% 26%, rgba(255,196,112,.16), transparent 70%),radial-gradient(26vmax 22vmax at 50% 14%, rgba(255,214,150,.14), transparent 70%);animation:pu-flicker 7.5s ease-in-out infinite;transition:opacity .5s ease"></div>
+<div style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:var(--vig-o);transition:opacity .5s ease;background:radial-gradient(132% 98% at 50% 32%, transparent 44%, rgba(7,4,2,.30) 74%, rgba(5,3,2,.80) 100%)"></div>
+
+<header style="position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,var(--room) 62%,rgba(0,0,0,0));border-bottom:1px solid var(--room-rule);backdrop-filter:blur(2px)">
+  <div style="max-width:1340px;margin:0 auto;padding:0 22px;min-height:64px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap">
+    <div style="display:flex;align-items:baseline;gap:11px;min-width:0">
+      <svg viewBox="0 0 13 22" style="width:13px;height:22px;flex:none;transform-origin:50% 100%;animation:pu-sway 3.4s ease-in-out infinite"><path d="M6.5 0C4 5 1 7.5 1 13a5.5 5.5 0 0011 0C12 7.5 9 5 6.5 0z" fill="var(--gold-lit)"></path></svg>
+      <a href="#front" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.2em;font-size:.95rem;color:var(--gold-lit);text-decoration:none">{{ siteTitle }}</a>
+      <span style="font-family:var(--body);font-style:italic;font-size:.85rem;color:var(--room-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tagline }}</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;border:1px solid var(--room-rule)">
+        <button type="button" data-on="{{ isPlain }}" onClick="{{ setPlain }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;background:none;border:0;border-right:1px solid var(--room-rule);color:var(--room-ink);padding:8px 11px 7px;cursor:pointer" style-hover="color:var(--gold-lit)">Plain</button>
+        <button type="button" data-on="{{ isStandard }}" onClick="{{ setStandard }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;background:none;border:0;border-right:1px solid var(--room-rule);color:var(--room-ink);padding:8px 11px 7px;cursor:pointer" style-hover="color:var(--gold-lit)">Standard</button>
+        <button type="button" data-on="{{ isAcademic }}" onClick="{{ setAcademic }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;background:none;border:0;color:var(--room-ink);padding:8px 11px 7px;cursor:pointer" style-hover="color:var(--gold-lit)">Academic</button>
+      </div>
+      <div style="display:flex;border:1px solid var(--room-rule)">
+        <button type="button" data-on="{{ isCandle }}" onClick="{{ setCandle }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;background:none;border:0;border-right:1px solid var(--room-rule);color:var(--room-ink);padding:8px 11px 7px;cursor:pointer" style-hover="color:var(--gold-lit)">Candle</button>
+        <button type="button" data-on="{{ isLamp }}" onClick="{{ setLamp }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;background:none;border:0;border-right:1px solid var(--room-rule);color:var(--room-ink);padding:8px 11px 7px;cursor:pointer" style-hover="color:var(--gold-lit)">Lamp</button>
+        <button type="button" data-on="{{ isDay }}" onClick="{{ setDay }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;background:none;border:0;color:var(--room-ink);padding:8px 11px 7px;cursor:pointer" style-hover="color:var(--gold-lit)">Daylight</button>
+      </div>
+      <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ toggleMenu }}" style="background:none;border:1px solid var(--room-rule);color:var(--room-ink);padding:7px 10px;font-family:var(--smallcaps);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;cursor:pointer">Contents</button>
+      </sc-if>
+    </div>
+  </div>
+  <div style="height:2px;background:rgba(217,168,63,.12)"><div ref="{{ barRef }}" style="height:2px;width:0;background:var(--gold-lit)"></div></div>
+</header>
+
+<div style="position:relative;z-index:1;max-width:1340px;margin:0 auto;padding:26px 22px 100px;display:grid;gap:34px;align-items:start;grid-template-columns:{{ gridCols }}">
+
+  <nav style="position:sticky;top:90px;color:var(--room-ink);display:{{ tocDisplay }}">
+    <div style="margin-bottom:20px;border:1px solid var(--room-rule);display:flex;align-items:center">
+      <input type="search" value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search the site" style="flex:1;min-width:0;background:none;border:0;color:var(--room-ink-strong);font-family:var(--ui);font-size:.82rem;padding:9px 11px">
+    </div>
+    <sc-for list="{{ tocGroups }}" as="g" hint-placeholder-count="3">
+      <div style="margin-bottom:22px">
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold-lit);opacity:.8;margin:0 0 10px">{{ g.label }}</p>
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="5">
+          <a href="{{ it.href }}" data-here="{{ it.here }}" onClick="{{ closeMenu }}" style="display:block;font-family:var(--body);font-size:.95rem;color:var(--room-ink);text-decoration:none;padding:5px 0 5px 13px;border-left:1px solid var(--room-rule);line-height:1.3">{{ it.label }}<small style="display:block;font-size:.8rem;opacity:.62;font-style:italic">{{ it.sub }}</small></a>
+          <sc-for list="{{ it.subs }}" as="s" hint-placeholder-count="0">
+            <a href="{{ s.href }}" data-spy="{{ s.active }}" onClick="{{ closeMenu }}" style="display:block;font-family:var(--body);font-size:.86rem;color:var(--room-ink);text-decoration:none;padding:4px 0 4px 24px;border-left:1px dotted var(--room-rule);line-height:1.3">{{ s.label }}</a>
+          </sc-for>
+        </sc-for>
+      </div>
+    </sc-for>
+  </nav>
+
+  <main style="min-width:0;background:var(--sheet);color:var(--ink);padding:46px clamp(20px,4vw,58px) 54px;box-shadow:var(--sheet-shadow);transition:background .5s ease;border-top:1px solid rgba(255,255,255,.35)">
+
+    <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:12px">Search · {{ resultCount }} matches</p>
+        <h1 style="font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:26px">{{ q }}</h1>
+        <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+          <a href="{{ r.href }}" style="display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--rule);padding:16px 0" style-hover="background:rgba(255,250,235,.5)">
+            <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;color:var(--violet);margin-bottom:4px">{{ r.kind }}</p>
+            <h4 style="font-family:var(--display);font-size:1.15rem;margin-bottom:5px">{{ r.title }}</h4>
+            <p style="font-size:.97rem;color:var(--ink-soft)">{{ r.snippet }}</p>
+          </a>
+        </sc-for>
+        <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <p style="font-family:var(--ui);font-size:.9rem;color:var(--ink-faint);border:1px dashed var(--rule-hard);padding:22px;text-align:center">Nothing matched. The book's own text is not on this site, so search covers the reparsing, the cases, the objections and the apparatus.</p>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isFront }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="border:1px solid var(--rule-hard);padding:34px 30px;margin-bottom:22px;background:rgba(42,29,18,.03)">
+          <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:18px">{{ heroKicker }}</p>
+          <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end">
+                <sc-for list="{{ heroChips }}" as="c" hint-placeholder-count="3">
+                  <span class="pu-chip" style="font-family:var(--display);font-size:clamp(2.2rem,7vw,3.9rem);line-height:1;background:var(--manila-2);border:1px solid var(--rule-hard);padding:12px 16px 8px">{{ c.t }}</span>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:26px;margin:18px 0 0;font-family:var(--smallcaps);letter-spacing:.14em;font-size:.9rem;color:var(--ink-soft)">
+                <sc-for list="{{ heroChipsSub }}" as="c" hint-placeholder-count="3"><div>{{ c.t }}</div></sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <p style="font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.24;margin:26px 0 0;max-width:34ch">{{ heroQuote }}</p>
+          <p style="font-size:1rem;color:var(--ink-soft);max-width:62ch;margin:14px 0 0">{{ heroLede }}</p>
+        </div>
+
+        <div style="border-left:2px solid var(--rubric);background:rgba(156,43,26,.05);padding:18px 22px;font-family:var(--ui);font-size:.95rem;line-height:1.62;display:grid;gap:.7em">
+          <span style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric)">{{ aboutLabel }}</span>
+          {{ aboutParas }}
+        </div>
+
+        <sc-for list="{{ frontSecs }}" as="s" hint-placeholder-count="3">
+          <section style="padding-top:40px;margin-top:38px;border-top:1px solid var(--rule);scroll-margin-top:86px">
+            <h2 style="font-family:var(--display);font-size:1.62rem;display:flex;gap:14px;align-items:baseline"><i style="font-family:var(--smallcaps);font-style:normal;font-size:.82rem;color:var(--gold);letter-spacing:.12em;padding-top:4px;flex:none">{{ s.n }}</i><span>{{ s.title }}</span></h2>
+            <div style="max-width:68ch;display:grid;gap:1em;margin-top:1.1em">
+              <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="2"><p>{{ p.t }}</p></sc-for>
+              <sc-for list="{{ s.list }}" as="li" hint-placeholder-count="0">
+                <p style="padding-left:16px;border-left:1px solid var(--gold);font-size:1rem;color:var(--ink-soft)">{{ li.t }}</p>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isChapter }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:12px">{{ ch.num }}</p>
+        <h1 style="font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.06;margin-bottom:14px">{{ ch.title }}</h1>
+        <p style="font-size:1.16rem;color:var(--ink-soft);max-width:60ch;font-style:italic">{{ ch.standfirst }}</p>
+
+        <sc-if value="{{ hasCodif }}" hint-placeholder-val="{{ false }}">
+          <div style="margin:34px 0 6px;border:1px solid var(--rule-hard);display:grid;grid-template-columns:{{ codifCols }};background:rgba(42,29,18,.03)">
+            <figure style="margin:0;padding:16px;border-right:1px solid var(--rule);background:var(--manila-2)">{{ codifSvg }}</figure>
+            <div style="padding:18px 20px">
+              <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--violet)">{{ ch.codif.caption }}</p>
+              <p style="margin:.6em 0 0;font-size:1.02rem;color:var(--ink)">{{ ch.codif.prompt }}</p>
+              <p style="margin:.6em 0 0;font-size:.94rem;font-style:italic;color:var(--ink-soft)">{{ ch.codif.note }}</p>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-for list="{{ secs }}" as="s" hint-placeholder-count="6">
+          <section id="{{ s.id }}" style="padding-top:40px;margin-top:38px;border-top:1px solid var(--rule);scroll-margin-top:86px">
+            <h2 style="font-family:var(--display);font-size:1.62rem;display:flex;gap:14px;align-items:baseline"><i style="font-family:var(--smallcaps);font-style:normal;font-size:.82rem;color:var(--gold);letter-spacing:.12em;padding-top:4px;flex:none">{{ s.n }}</i><span>{{ s.title }}</span></h2>
+            <div style="max-width:68ch;margin-top:1.1em">
+              <sc-if value="{{ s.plainReg }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:var(--ui);font-size:1rem;line-height:1.64;background:rgba(156,43,26,.05);border-left:2px solid var(--rubric);padding:16px 20px;display:grid;gap:.8em">
+                  <span style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric)">Plain</span>
+                  <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="1"><p>{{ p.t }}</p></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ s.standardReg }}" hint-placeholder-val="{{ true }}">
+                <div data-versal="1" style="display:grid;gap:1em">
+                  <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="1"><p>{{ p.t }}</p></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ s.academicReg }}" hint-placeholder-val="{{ false }}">
+                <div style="border-left:1px solid var(--gold);padding-left:20px;font-size:.98rem;display:grid;gap:1em">
+                  <span style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold)">Academic</span>
+                  <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="1"><p>{{ p.t }}</p></sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </section>
+        </sc-for>
+
+        <sc-if value="{{ hasApps }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:56px;padding-top:24px;border-top:1px solid var(--rule-hard)">
+            <h3 style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.17em;font-size:.86rem;color:var(--ink)">Practical reparsing — <em style="font-style:normal;color:var(--rubric)">where this lands now</em></h3>
+            <p style="font-size:1.02rem;color:var(--ink-soft);max-width:60ch;margin:.7em 0 0;font-style:italic">{{ appsCaption }}</p>
+            <div style="margin-top:22px;border:1px solid var(--rule-hard)">
+              <sc-for list="{{ apps }}" as="a" hint-placeholder-count="4">
+                <div style="background:rgba(255,250,235,.42);padding:19px 21px;border-bottom:1px solid var(--rule)">
+                  <h4 style="font-family:var(--display);font-size:1.2rem;margin-bottom:3px">{{ a.t }}</h4>
+                  <p style="font-family:var(--smallcaps);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--violet);margin:0 0 9px">{{ a.where }}</p>
+                  <p style="font-size:1rem;color:var(--ink-soft)">{{ a.body }}</p>
+                  <p style="font-family:var(--ui);font-size:.87rem;color:var(--ink);border-top:1px solid var(--rule);margin-top:12px;padding-top:10px"><b style="font-family:var(--smallcaps);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--rubric)">{{ a.verdict }} · </b>{{ a.note }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasSteel }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:56px;padding-top:24px;border-top:1px solid var(--rule-hard)">
+            <h3 style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.17em;font-size:.86rem;color:var(--ink)">Steelman exchanges — <em style="font-style:normal;color:var(--rubric)">objection, reply, rejoinder</em></h3>
+            <p style="font-size:1.02rem;color:var(--ink-soft);max-width:60ch;margin:.7em 0 0;font-style:italic">{{ steelCaption }}</p>
+            <div style="margin-top:22px;display:grid;gap:18px">
+              <sc-for list="{{ steel }}" as="x" hint-placeholder-count="3">
+                <div style="border:1px solid var(--rule-hard);background:rgba(255,250,235,.42)">
+                  <div style="padding:19px 21px 17px">
+                    <h4 style="font-family:var(--display);font-size:1.2rem;margin-bottom:3px">{{ x.t }}</h4>
+                    <p style="font-family:var(--smallcaps);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--rubric);margin:0 0 9px">{{ x.where }}</p>
+                    <p style="font-size:1rem;color:var(--ink-soft)">{{ x.body }}</p>
+                  </div>
+                  <sc-if value="{{ x.hasReply }}" hint-placeholder-val="{{ true }}">
+                    <div style="border-top:1px solid var(--rule);padding:16px 21px;background:rgba(47,91,120,.06)">
+                      <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;color:var(--violet);margin-bottom:6px">{{ replyLabel }}</p>
+                      <p style="font-size:.99rem;color:var(--ink)">{{ x.reply }}</p>
+                    </div>
+                    <div style="border-top:1px solid var(--rule);padding:16px 21px">
+                      <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;color:var(--rubric);margin-bottom:6px">Rejoinder</p>
+                      <p style="font-size:.99rem;color:var(--ink)">{{ x.rejoinder }}</p>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:56px;padding-top:20px;border-top:1px solid var(--rule-hard);display:flex;justify-content:space-between;gap:20px;font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.78rem">
+          <a href="{{ prevHref }}">← {{ prevLabel }}</a>
+          <a href="{{ nextHref }}" style="text-align:right">{{ nextLabel }} →</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isArticle }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:12px">{{ art.nav }}</p>
+        <h1 style="font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.06;margin-bottom:14px">{{ art.title }}</h1>
+        <p style="font-size:1.16rem;color:var(--ink-soft);max-width:60ch;font-style:italic">{{ art.standfirst }}</p>
+        <sc-for list="{{ artSecs }}" as="s" hint-placeholder-count="5">
+          <section id="{{ s.id }}" style="padding-top:40px;margin-top:38px;border-top:1px solid var(--rule);scroll-margin-top:86px">
+            <h2 style="font-family:var(--display);font-size:1.62rem;display:flex;gap:14px;align-items:baseline"><i style="font-family:var(--smallcaps);font-style:normal;font-size:.82rem;color:var(--gold);letter-spacing:.12em;padding-top:4px;flex:none">{{ s.n }}</i><span>{{ s.title }}</span></h2>
+            <div style="max-width:68ch;display:grid;gap:1em;margin-top:1.1em">
+              <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="2"><p>{{ p.t }}</p></sc-for>
+            </div>
+            <sc-if value="{{ s.hasList }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:20px;max-width:68ch;display:grid;gap:10px">
+                <sc-for list="{{ s.list }}" as="li" hint-placeholder-count="3">
+                  <p style="padding-left:16px;border-left:1px solid var(--gold);font-size:1rem;color:var(--ink-soft)">{{ li.t }}</p>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ s.hasCards }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:22px;border:1px solid var(--rule-hard)">
+                <sc-for list="{{ s.cards }}" as="c" hint-placeholder-count="3">
+                  <div style="background:rgba(255,250,235,.42);padding:17px 20px;border-bottom:1px solid var(--rule);display:grid;gap:6px">
+                    <h4 style="font-family:var(--display);font-size:1.1rem">{{ c.t }}</h4>
+                    <p style="font-family:var(--smallcaps);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--violet)">{{ c.where }}</p>
+                    <p style="font-size:.98rem;color:var(--ink-soft)">{{ c.body }}</p>
+                    <p style="font-family:var(--ui);font-size:.82rem;color:var(--ink)"><b style="font-family:var(--smallcaps);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--rubric)">{{ c.verdict }} · </b>{{ c.note }}</p>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isGlossary }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:12px">Apparatus</p>
+        <h1 style="font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.06;margin-bottom:14px">Glossary, with cross-references</h1>
+        <p style="font-size:1.16rem;color:var(--ink-soft);max-width:60ch;font-style:italic">{{ glossCount }} terms. Each entry lists where on this site the concept does its work, so a term can be followed rather than only looked up.</p>
+        <div style="margin-top:32px;border-top:1px solid var(--rule-hard)">
+          <sc-for list="{{ glossary }}" as="g" hint-placeholder-count="8">
+            <div id="{{ g.id }}" style="border-bottom:1px solid var(--rule);padding:18px 0;scroll-margin-top:86px">
+              <h4 style="font-family:var(--display);font-size:1.22rem;margin-bottom:5px">{{ g.term }}</h4>
+              <p style="font-size:1rem;color:var(--ink-soft);max-width:64ch">{{ g.def }}</p>
+              <sc-if value="{{ g.hasRefs }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+                  <sc-for list="{{ g.refs }}" as="r" hint-placeholder-count="2">
+                    <a href="{{ r.href }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.68rem;border:1px solid var(--rule-hard);padding:4px 9px;text-decoration:none;color:var(--violet)" style-hover="border-color:var(--gold);color:var(--gold)">{{ r.label }}</a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isReader }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:12px">Apparatus</p>
+        <h1 style="font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.06;margin-bottom:14px">Alignment reader</h1>
+        <p style="font-size:1.16rem;color:var(--ink-soft);max-width:60ch;font-style:italic">Bring your own copy. Paste a passage and the reparsing of the matching section sits beside it. Nothing is stored and nothing is sent — it lives in this tab until you leave.</p>
+        <div style="margin-top:30px;display:grid;gap:14px;max-width:68ch">
+          <select value="{{ pick }}" onChange="{{ onPick }}" style="font-family:var(--ui);font-size:.9rem;padding:9px 11px;background:var(--manila-2);border:1px solid var(--rule-hard);color:var(--ink)">
+            <sc-for list="{{ readerOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+          </select>
+          <textarea value="{{ paste }}" onInput="{{ onPaste }}" rows="7" placeholder="Paste a passage from your own copy here." style="font-family:var(--body);font-size:1.02rem;line-height:1.6;padding:14px 16px;background:rgba(255,250,235,.6);border:1px solid var(--rule-hard);color:var(--ink);resize:vertical"></textarea>
+          <div style="display:flex;gap:10px">
+            <button type="button" onClick="{{ doAlign }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;padding:9px 16px;background:var(--rubric);color:var(--manila);border:0;cursor:pointer">Set alongside</button>
+            <button type="button" onClick="{{ clearAlign }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;padding:9px 16px;background:none;color:var(--ink-soft);border:1px solid var(--rule-hard);cursor:pointer">Clear</button>
+          </div>
+        </div>
+        <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--rule-hard)">
+          <sc-if value="{{ hasAlign }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:{{ alignCols }};gap:34px">
+              <div>
+                <h5 style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--violet);margin-bottom:12px">Your copy · {{ alignCount }}</h5>
+                <div style="display:grid;gap:1em;font-size:1.02rem">
+                  <sc-for list="{{ alignParas }}" as="p" hint-placeholder-count="2"><p>{{ p.t }}</p></sc-for>
+                </div>
+              </div>
+              <div style="border-left:1px solid var(--rule);padding-left:28px">
+                <h5 style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--gold);margin-bottom:12px">{{ alignTitle }}</h5>
+                <div style="display:grid;gap:1em;font-size:1.02rem;color:var(--ink-soft)">
+                  <sc-for list="{{ alignReg }}" as="p" hint-placeholder-count="2"><p>{{ p.t }}</p></sc-for>
+                </div>
+                <p style="font-family:var(--ui);font-size:.78rem;color:var(--ink-faint);margin-top:16px">Register follows the switch at the top of the page.</p>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noAlign }}" hint-placeholder-val="{{ true }}">
+            <p style="font-family:var(--ui);font-size:.9rem;color:var(--ink-faint);border:1px dashed var(--rule-hard);padding:26px;text-align:center">Nothing pasted yet. Bring a passage from the copy in your hands.</p>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isNotes }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:12px">Apparatus</p>
+        <h1 style="font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.06;margin-bottom:14px">Your notes, with citations attached</h1>
+        <p style="font-size:1.16rem;color:var(--ink-soft);max-width:60ch;font-style:italic">Notes you write in the margin of any page collect here, each carrying the reference it was written against. They stay in this browser. Export takes them out as Markdown.</p>
+        <div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap">
+          <button type="button" onClick="{{ copyNotes }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;padding:9px 16px;background:var(--rubric);color:var(--manila);border:0;cursor:pointer">{{ copyLabel }}</button>
+          <button type="button" onClick="{{ downloadNotes }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;padding:9px 16px;background:none;color:var(--ink-soft);border:1px solid var(--rule-hard);cursor:pointer">Download .md</button>
+        </div>
+        <div style="margin-top:30px;border-top:1px solid var(--rule-hard)">
+          <sc-for list="{{ noteList }}" as="n" hint-placeholder-count="0">
+            <div style="border-bottom:1px solid var(--rule);padding:18px 0">
+              <a href="{{ n.href }}" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;color:var(--violet);text-decoration:none">{{ n.label }}</a>
+              <p style="font-size:1.02rem;margin-top:8px;white-space:pre-wrap">{{ n.text }}</p>
+              <p style="font-family:var(--ui);font-size:.76rem;color:var(--ink-faint);margin-top:8px">{{ n.cite }}</p>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noNotes }}" hint-placeholder-val="{{ true }}">
+            <p style="font-family:var(--ui);font-size:.9rem;color:var(--ink-faint);border:1px dashed var(--rule-hard);padding:26px;text-align:center;margin-top:20px">No notes yet. Every page has a margin box on the right.</p>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <aside style="position:sticky;top:90px;color:var(--room-ink);display:grid;gap:22px">
+    <sc-if value="{{ hasTerms }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid var(--room-rule);padding:13px 0 0">
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold-lit);opacity:.85;margin:0 0 10px">Terms in play</p>
+        <dl style="margin:0;font-family:var(--body);font-size:.94rem">
+          <sc-for list="{{ terms }}" as="t" hint-placeholder-count="4">
+            <dt style="margin-top:13px;color:var(--room-ink-strong)"><a href="{{ t.href }}" style="text-decoration:none;color:inherit" style-hover="color:var(--gold-lit)">{{ t.term }}</a></dt>
+            <dd style="margin:1px 0 0;font-size:.86rem;line-height:1.45;opacity:.78">{{ t.def }}</dd>
+          </sc-for>
+        </dl>
+      </div>
+    </sc-if>
+    <sc-if value="{{ hasPrompt }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid var(--room-rule);padding:13px 0 0">
+        <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold-lit);opacity:.85;margin:0 0 10px">Reflection</p>
+        <blockquote style="margin:0;font-family:var(--display);font-size:1.14rem;line-height:1.4;color:var(--room-ink-strong)">{{ prompt }}</blockquote>
+      </div>
+    </sc-if>
+    <div style="border-top:1px solid var(--room-rule);padding:13px 0 0">
+      <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold-lit);opacity:.85;margin:0 0 10px">Margin</p>
+      <textarea value="{{ noteText }}" onInput="{{ onNote }}" rows="5" placeholder="Write in the margin. Collected on the notes page." style="width:100%;font-family:var(--body);font-size:.92rem;line-height:1.55;background:rgba(255,240,210,.05);border:1px solid var(--room-rule);color:var(--room-ink-strong);padding:10px 11px;resize:vertical"></textarea>
+      <a href="#notes" style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.13em;font-size:.68rem;text-decoration:none;display:inline-block;margin-top:8px">All notes · export →</a>
+    </div>
+    <div style="border-top:1px solid var(--room-rule);padding:13px 0 0">
+      <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold-lit);opacity:.85;margin:0 0 10px">This edition</p>
+      <p style="font-family:var(--ui);font-size:.78rem;line-height:1.5;opacity:.72;margin:0">{{ footerNote }}</p>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    ready: false, route: "front", register: "standard", light: "candle",
+    q: "", menu: false, w: 1400, notes: {}, paste: "", pick: "", aligned: null,
+    copyLabel: "Copy all", spyId: ""
+  };
+
+  async componentDidMount() {
+    const [core, exp, ap, bk] = await Promise.all([
+      import("./content/core.js"), import("./content/expand.js"), import("./content/apparatus.js"), import("./content/book.js")
+    ]);
+    this.BOOK = bk.BOOK;
+    const CH = core.CH.map(c => {
+      const extra = exp.SEC_ADD[c.id] || [];
+      const steelSpec = exp.STEEL[c.id] || [];
+      const objs = c.objs || [];
+      const used = {};
+      const steel = steelSpec.map(sp => {
+        const base = objs.find(o => o.t === sp.t);
+        if (base) used[sp.t] = 1;
+        return { t: sp.t, where: sp.where || (base && base.where) || "", body: sp.body || (base && base.body) || "", reply: sp.reply || (base && base.reply) || "", rejoinder: sp.rejoinder || (base && base.rejoinder) || "" };
+      }).concat(objs.filter(o => !used[o.t]).map(o => ({ t: o.t, where: o.where, body: o.body, reply: o.reply || "", rejoinder: o.rejoinder || "" })));
+      return Object.assign({}, c, {
+        kind: "chapter",
+        sections: c.sections.concat(extra),
+        apps: (c.apps || []).concat(exp.APP_ADD[c.id] || []),
+        steel
+      });
+    });
+    this.CH = CH;
+    this.ESSAYS = ap.ESSAYS;
+    this.READABLE = CH.concat(ap.ESSAYS);
+    this.ARTS = ap.PAGES_ADD;
+    this.GLOSSARY = Object.assign({}, core.GLOSSARY, exp.GLOSS_ADD);
+    this.buildIndex();
+
+    let st = { ready: true, route: this.hashRoute(), w: window.innerWidth };
+    try {
+      const r = localStorage.getItem("pu-register"); if (r) st.register = r;
+      const l = localStorage.getItem("pu-light"); if (l) st.light = l;
+      const n = localStorage.getItem("pu-notes-v1"); if (n) st.notes = JSON.parse(n);
+    } catch (e) {}
+    st.pick = CH[1].id + "|" + CH[1].sections[0].n;
+    this.setState(st);
+    this.applyLight(st.light || "candle");
+
+    this._hash = () => { this.setState({ route: this.hashRoute(), menu: false, q: "" }); window.scrollTo({ top: 0 }); };
+    this._resize = () => this.setState({ w: window.innerWidth });
+    this._scroll = () => {
+      const d = document.documentElement, h = d.scrollHeight - d.clientHeight;
+      if (this.bar) this.bar.style.width = (h > 0 ? (d.scrollTop / h) * 100 : 0) + "%";
+      let cur = "";
+      document.querySelectorAll("main section[id]").forEach(s => {
+        if (s.getBoundingClientRect().top < 140) cur = s.id;
+      });
+      if (cur !== this.state.spyId) this.setState({ spyId: cur });
+    };
+    window.addEventListener("hashchange", this._hash);
+    window.addEventListener("resize", this._resize);
+    window.addEventListener("scroll", this._scroll, { passive: true });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("hashchange", this._hash);
+    window.removeEventListener("resize", this._resize);
+    window.removeEventListener("scroll", this._scroll);
+  }
+
+  hashRoute() {
+    const raw = (location.hash || "#front").slice(1);
+    if (!raw) return "front";
+    return raw.split("--")[0];
+  }
+
+  applyLight(l) { document.documentElement.setAttribute("data-light", l); }
+
+  buildIndex() {
+    const idx = [];
+    this.READABLE.forEach(c => {
+      c.sections.forEach(s => {
+        idx.push({ href: "#" + c.id + "--" + this.slug(s.n), kind: c.num + " · " + s.n, title: s.title, text: [s.plain, s.standard, s.academic].join(" ") });
+      });
+      (c.apps || []).forEach(a => idx.push({ href: "#" + c.id, kind: "Case · " + a.where, title: a.t, text: a.body + " " + (a.v || []).join(" ") }));
+      (c.steel || []).forEach(x => idx.push({ href: "#" + c.id, kind: "Objection · " + x.where, title: x.t, text: [x.body, x.reply, x.rejoinder].join(" ") }));
+    });
+    this.ARTS.forEach(p => {
+      p.sections.forEach(s => {
+        const t = (s.paras || []).concat(s.list || []).join(" ") + " " + (s.cards || []).map(c => c.t + " " + c.body).join(" ");
+        idx.push({ href: "#" + p.id + "--" + this.slug(s.n), kind: p.title, title: s.title, text: t });
+      });
+    });
+    Object.keys(this.GLOSSARY).forEach(k => {
+      const g = this.GLOSSARY[k];
+      idx.push({ href: "#glossary--" + k, kind: "Glossary", title: g[0], text: g[1] });
+    });
+    this.INDEX = idx;
+  }
+
+  slug(n) { return String(n).replace(/[^a-z0-9]/gi, "").toLowerCase(); }
+
+  paras(t) { return String(t || "").split("\n").filter(Boolean).map(x => ({ t: x.trim() })); }
+
+  page() {
+    const r = this.state.route;
+    const rd = this.READABLE.find(c => c.id === r);
+    if (rd) return rd;
+    const a = this.ARTS.find(p => p.id === r);
+    if (a) return a;
+    return null;
+  }
+
+  setNote(v) {
+    const notes = Object.assign({}, this.state.notes);
+    const key = this.state.route;
+    if (v.trim()) notes[key] = v; else delete notes[key];
+    this.setState({ notes });
+    try { localStorage.setItem("pu-notes-v1", JSON.stringify(notes)); } catch (e) {}
+  }
+
+  noteLabel(id) {
+    const rd = this.READABLE.find(c => c.id === id);
+    if (rd) return rd.num + " · " + rd.title;
+    const a = this.ARTS.find(p => p.id === id);
+    if (a) return a.title;
+    return id === "front" ? "Front matter" : id;
+  }
+
+  notesMarkdown() {
+    const n = this.state.notes, B = this.BOOK;
+    const lines = ["# " + B.notesTitle, "", B.citation + ".", ""];
+    Object.keys(n).forEach(k => {
+      lines.push("## " + this.noteLabel(k), "", n[k], "", "> Written against the reparsing at #" + k + ". The source text is not reproduced on that site; see the concordance for the corresponding passage in your own edition.", "");
+    });
+    return lines.join("\n");
+  }
+
+  renderVals() {
+    const S = this.state;
+    if (!S.ready) return { isFront: true, frontSecs: [], gridCols: "216px minmax(0,1fr) 252px", tocDisplay: "block", tocGroups: [] };
+
+    const narrow = S.w < 1024, mid = S.w < 1200;
+    const p = this.page();
+    const isCh = !!(p && p.sections && p.sections[0] && p.sections[0].plain !== undefined);
+    const isArt = !!(p && p.sections && !isCh);
+    const searching = S.q.trim().length > 1;
+    const reg = S.register;
+
+    const B = this.BOOK;
+    const v = {
+      siteTitle: B.siteTitle,
+      tagline: B.tagline,
+      heroKicker: B.hero.kicker,
+      hasChips: !!(B.hero.chips && B.hero.chips.length),
+      heroChips: (B.hero.chips || []).map(t => ({ t })),
+      heroChipsSub: (B.hero.chipsSubline || []).map(t => ({ t })),
+      heroQuote: B.hero.pullQuote,
+      heroLede: B.hero.lede,
+      aboutLabel: B.aboutBox.label,
+      aboutParas: React.createElement("div", { style: { display: "grid", gap: ".7em" }, dangerouslySetInnerHTML: { __html: B.aboutBox.paras.map(p => "<p>" + p + "</p>").join("") } }),
+      footerNote: React.createElement("span", { dangerouslySetInnerHTML: { __html: B.footerNote } }),
+      appsCaption: B.appsCaption,
+      steelCaption: B.steelCaption,
+      replyLabel: B.replyLabel,
+      gridCols: narrow ? "minmax(0,1fr)" : mid ? "196px minmax(0,1fr)" : "216px minmax(0,1fr) 252px",
+      tocDisplay: narrow ? (S.menu ? "block" : "none") : "block",
+      isNarrow: narrow,
+      q: S.q,
+      onSearch: e => this.setState({ q: e.target.value }),
+      toggleMenu: () => this.setState({ menu: !S.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      barRef: el => { this.bar = el; },
+      isPlain: reg === "plain", isStandard: reg === "standard", isAcademic: reg === "academic",
+      setPlain: () => this.setReg("plain"), setStandard: () => this.setReg("standard"), setAcademic: () => this.setReg("academic"),
+      isCandle: S.light === "candle", isLamp: S.light === "lamp", isDay: S.light === "day",
+      setCandle: () => this.setLight("candle"), setLamp: () => this.setLight("lamp"), setDay: () => this.setLight("day"),
+      noteText: S.notes[S.route] || "",
+      onNote: e => this.setNote(e.target.value),
+      isSearch: searching, isFront: !searching && S.route === "front",
+      isChapter: !searching && isCh, isArticle: !searching && isArt,
+      isGlossary: !searching && S.route === "glossary",
+      isReader: !searching && S.route === "reader",
+      isNotes: !searching && S.route === "notes",
+      frontSecs: this.BOOK.frontMatter.map(s => ({ n: s.n, title: s.title, paras: s.paras.map(t => ({ t })), list: (s.list || []).map(t => ({ t })) })),
+      tocGroups: this.tocGroups(),
+      hasTerms: false, hasPrompt: false
+    };
+
+    if (searching) {
+      const q = S.q.trim().toLowerCase();
+      const res = this.INDEX.filter(r => (r.title + " " + r.text + " " + r.kind).toLowerCase().indexOf(q) >= 0).slice(0, 40);
+      v.results = res.map(r => {
+        const i = r.text.toLowerCase().indexOf(q);
+        const start = Math.max(0, i - 90);
+        return { href: r.href, kind: r.kind, title: r.title, snippet: (start > 0 ? "…" : "") + r.text.slice(start, start + 260).trim() + "…" };
+      });
+      v.resultCount = res.length;
+      v.noResults = res.length === 0;
+    }
+
+    if (isCh) {
+      v.ch = p;
+      v.hasCodif = !!p.codif;
+      v.codifCols = S.w < 620 ? "minmax(0,1fr)" : "184px minmax(0,1fr)";
+      if (p.codif) v.codifSvg = React.createElement("div", { style: { width: "100%" }, dangerouslySetInnerHTML: { __html: p.codif.svg } });
+      v.secs = p.sections.map(s => ({
+        id: p.id + "--" + this.slug(s.n), n: s.n, title: s.title,
+        paras: this.paras(s[reg]),
+        plainReg: reg === "plain", standardReg: reg === "standard", academicReg: reg === "academic"
+      }));
+      v.hasApps = !!(p.apps && p.apps.length);
+      v.apps = (p.apps || []).map(a => ({ t: a.t, where: a.where, body: a.body, verdict: (a.v || [])[0] || "", note: (a.v || [])[1] || "" }));
+      v.hasSteel = !!(p.steel && p.steel.length);
+      v.steel = (p.steel || []).map(x => ({ t: x.t, where: x.where, body: x.body, reply: x.reply, rejoinder: x.rejoinder, hasReply: !!x.reply }));
+      v.hasTerms = !!(p.terms && p.terms.length);
+      v.terms = (p.terms || []).filter(k => this.GLOSSARY[k]).map(k => ({ term: this.GLOSSARY[k][0], def: this.GLOSSARY[k][1], href: "#glossary--" + k }));
+      v.hasPrompt = !!p.prompt;
+      v.prompt = p.prompt;
+      const order = this.READABLE, i = order.findIndex(c => c.id === p.id);
+      const prev = i > 0 ? order[i - 1] : null, next = i < order.length - 1 ? order[i + 1] : null;
+      v.prevHref = prev ? "#" + prev.id : "#front";
+      v.prevLabel = prev ? prev.num : "Front matter";
+      v.nextHref = next ? "#" + next.id : "#reception";
+      v.nextLabel = next ? next.num : "Reception & afterlives";
+    }
+
+    if (isArt) {
+      v.art = p;
+      v.artSecs = p.sections.map(s => ({
+        id: p.id + "--" + this.slug(s.n), n: s.n, title: s.title,
+        paras: (s.paras || []).map(t => ({ t })),
+        hasList: !!(s.list && s.list.length), list: (s.list || []).map(t => ({ t })),
+        hasCards: !!(s.cards && s.cards.length),
+        cards: (s.cards || []).map(c => ({ t: c.t, where: c.where, body: c.body, verdict: (c.v || [])[0] || "", note: (c.v || [])[1] || "" }))
+      }));
+    }
+
+    if (v.isGlossary) {
+      const refs = {};
+      this.READABLE.forEach(c => (c.terms || []).forEach(k => {
+        refs[k] = refs[k] || [];
+        refs[k].push({ href: "#" + c.id, label: c.num });
+      }));
+      const keys = Object.keys(this.GLOSSARY).sort((a, b) => this.GLOSSARY[a][0].localeCompare(this.GLOSSARY[b][0]));
+      v.glossary = keys.map(k => ({
+        id: "glossary--" + k, term: this.GLOSSARY[k][0], def: this.GLOSSARY[k][1],
+        hasRefs: !!(refs[k] && refs[k].length), refs: refs[k] || []
+      }));
+      v.glossCount = keys.length;
+    }
+
+    if (v.isReader) {
+      v.pick = S.pick;
+      v.paste = S.paste;
+      v.onPick = e => this.setState({ pick: e.target.value });
+      v.onPaste = e => this.setState({ paste: e.target.value });
+      v.readerOpts = [];
+      this.READABLE.forEach(c => c.sections.forEach(s => v.readerOpts.push({ v: c.id + "|" + s.n, label: c.num + " · " + s.n + " " + s.title })));
+      v.doAlign = () => {
+        const txt = S.paste.trim();
+        if (!txt) { this.setState({ aligned: null }); return; }
+        this.setState({ aligned: { pick: S.pick, paras: txt.split(/\n+/).map(x => x.trim()).filter(Boolean) } });
+      };
+      v.clearAlign = () => this.setState({ paste: "", aligned: null });
+      const A = S.aligned;
+      v.hasAlign = !!A; v.noAlign = !A;
+      v.alignCols = S.w < 900 ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)";
+      if (A) {
+        const parts = A.pick.split("|");
+        const c = this.READABLE.find(x => x.id === parts[0]);
+        const s = c.sections.find(x => x.n === parts[1]);
+        v.alignParas = A.paras.map(t => ({ t }));
+        v.alignCount = A.paras.length + (A.paras.length === 1 ? " paragraph" : " paragraphs");
+        v.alignTitle = c.num + " · " + s.n + " " + s.title;
+        v.alignReg = this.paras(s[reg]);
+      }
+    }
+
+    if (v.isNotes) {
+      const keys = Object.keys(S.notes);
+      v.noteList = keys.map(k => ({
+        href: "#" + k, label: this.noteLabel(k), text: S.notes[k],
+        cite: this.BOOK.citation + " — via the reparsing at #" + k + ". See the concordance for the passage in your edition."
+      }));
+      v.noNotes = keys.length === 0;
+      v.copyLabel = S.copyLabel;
+      v.copyNotes = () => {
+        const md = this.notesMarkdown();
+        if (navigator.clipboard) navigator.clipboard.writeText(md);
+        this.setState({ copyLabel: "Copied" });
+        setTimeout(() => this.setState({ copyLabel: "Copy all" }), 1600);
+      };
+      v.downloadNotes = () => {
+        const blob = new Blob([this.notesMarkdown()], { type: "text/markdown" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = this.BOOK.downloadSlug + ".md";
+        a.click();
+      };
+    }
+
+    return v;
+  }
+
+  setReg(r) { this.setState({ register: r }); try { localStorage.setItem("pu-register", r); } catch (e) {} }
+  setLight(l) { this.setState({ light: l }); this.applyLight(l); try { localStorage.setItem("pu-light", l); } catch (e) {} }
+
+  tocGroups() {
+    const S = this.state, active = S.route;
+    const readItems = this.READABLE.map(c => ({
+      href: "#" + c.id, label: c.num, sub: c.title, here: c.id === active,
+      subs: c.id === active ? c.sections.map(s => {
+        const id = c.id + "--" + this.slug(s.n);
+        return { href: "#" + id, label: s.n + " " + s.title, active: S.spyId === id };
+      }) : []
+    }));
+    const artIds = ["reception", "timeline", "concordance", "toolkit", "canon", "biblio"];
+    const artItems = artIds.map(id => {
+      const a = this.ARTS.find(x => x.id === id);
+      return a ? {
+        href: "#" + a.id, label: a.nav, sub: a.navsub, here: a.id === active,
+        subs: a.id === active ? a.sections.map(s => {
+          const sid = a.id + "--" + this.slug(s.n);
+          return { href: "#" + sid, label: s.n + " " + s.title, active: S.spyId === sid };
+        }) : []
+      } : null;
+    }).filter(Boolean);
+    const start = this.ARTS.find(x => x.id === "start");
+    return [
+      { label: "The reparsing", items: [
+        { href: "#front", label: "Front matter", sub: "The brick, and how to use this", here: active === "front", subs: [] },
+        { href: "#start", label: start ? start.nav : "Where to start", sub: start ? start.navsub : "", here: active === "start", subs: [] }
+      ].concat(readItems) },
+      { label: "Context & criticism", items: artItems },
+      { label: "Apparatus", items: [
+        { href: "#glossary", label: "Glossary", sub: Object.keys(this.GLOSSARY).length + " terms, cross-linked", here: active === "glossary", subs: [] },
+        { href: "#reader", label: "Alignment reader", sub: "Bring your own copy", here: active === "reader", subs: [] },
+        { href: "#notes", label: "Notes & export", sub: Object.keys(this.state.notes).length + " saved", here: active === "notes", subs: [] }
+      ] }
+    ];
+  }
+}
+</script>
+</body>
+</html>
