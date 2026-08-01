@@ -10,7 +10,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#2a1d12; --ink-soft:#5c4830; --ink-faint:#8b7455;
@@ -43,13 +43,48 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible
 @keyframes pu-sway{0%,100%{transform:rotate(-2deg) scaleY(1)}45%{transform:rotate(3deg) scaleY(1.07)}70%{transform:rotate(-1deg) scaleY(.95)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .pu-chip + .pu-chip::before{content:"·";color:var(--gold);margin:0 2px;font-family:var(--display);font-size:1.2em}
+
+/* THE ASCENT — a visual system of stone, distance, and repetition. */
+:root{
+  --ink:#191b1a;--ink-soft:#464a46;--ink-faint:#73766f;
+  --gold:#a24d2c;--gold-lit:#df7146;--rubric:#a24d2c;--violet:#596761;--stamp:#a24d2c;
+  --manila:#d7d5ca;--manila-2:#c8c7bd;--manila-3:#a9aaa1;
+  --rule:rgba(25,27,26,.17);--rule-hard:rgba(25,27,26,.38);
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --smallcaps:"DM Mono",ui-monospace,monospace;
+  --body:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --ui:"DM Mono",ui-monospace,monospace;
+}
+html[data-light="candle"]{--room:#070908;--room-ink:rgba(215,216,207,.64);--room-ink-strong:#e3e3da;--room-rule:rgba(199,204,194,.16);--sheet:#c9c8bd;--vig-o:.34;--glow-o:.18;--sheet-shadow:0 32px 90px rgba(0,0,0,.72)}
+html[data-light="lamp"]{--room:#141715;--room-ink:rgba(215,216,207,.7);--room-ink-strong:#e5e6df;--room-rule:rgba(199,204,194,.2);--sheet:#d4d3c8;--vig-o:.2;--glow-o:.12;--sheet-shadow:0 24px 70px rgba(0,0,0,.55)}
+html[data-light="day"]{--room:#afb2aa;--room-ink:#363b37;--room-ink-strong:#171a18;--room-rule:rgba(23,26,24,.22);--sheet:#e2e1d7;--vig-o:0;--glow-o:0;--sheet-shadow:0 16px 45px rgba(30,32,29,.2);--gold-lit:#923f22}
+body{font-size:20px;letter-spacing:.005em}
+body::before{content:"";position:fixed;z-index:0;inset:0;pointer-events:none;background:linear-gradient(154deg,transparent 0 54%,rgba(161,164,155,.08) 54.1% 54.4%,transparent 54.5%),radial-gradient(circle at 82% 14%,rgba(214,216,207,.11) 0 1px,transparent 2px),radial-gradient(circle at 13% 32%,rgba(214,216,207,.08) 0 1px,transparent 2px);background-size:auto,173px 173px,241px 241px}
+body::after{opacity:.22;mix-blend-mode:soft-light}
+.site-glow{background:radial-gradient(38vmax 30vmax at 61% 18%,rgba(213,217,208,.09),transparent 72%)!important}
+.site-vignette{background:radial-gradient(125% 105% at 50% 34%,transparent 58%,rgba(3,5,4,.34) 100%)!important}
+.site-header{background:rgba(7,9,8,.88)!important;border-bottom:1px solid var(--room-rule)!important;backdrop-filter:blur(14px)!important}
+.site-header::before{content:"I  /  THE ASCENT";position:absolute;left:max(16px,calc(50vw - 670px));bottom:-19px;color:var(--room-ink);font:300 9px/1 var(--ui);letter-spacing:.22em;opacity:.45}
+.site-layout{position:relative}
+.site-layout::before{content:"";position:absolute;z-index:-1;left:12%;right:-15%;top:31rem;height:1px;background:var(--room-rule);transform:rotate(-12deg);transform-origin:left center}
+.site-nav,.site-aside{font-family:var(--ui)}
+.site-main{position:relative;border:0!important;border-radius:1px;overflow:hidden}
+.site-main::before{content:"↑  ALTITUDE / 000";display:block;margin:-20px 0 34px;color:var(--ink-faint);font:300 9px/1 var(--ui);letter-spacing:.2em}
+.front-hero{position:relative;overflow:hidden;min-height:440px;padding:46px 42% 44px 38px!important;border:0!important;border-top:1px solid var(--rule-hard)!important;border-bottom:1px solid var(--rule-hard)!important;background:transparent!important}
+.front-hero::before{content:"";position:absolute;width:clamp(190px,27vw,310px);aspect-ratio:1;right:3%;top:11%;border-radius:49% 44% 52% 46%;background:radial-gradient(circle at 34% 28%,#858882 0,#555a56 32%,#303431 72%,#202320 100%);box-shadow:-22px 28px 50px rgba(20,22,20,.28),inset -16px -18px 30px rgba(0,0,0,.32),inset 8px 9px 18px rgba(255,255,255,.12);transform:rotate(-13deg)}
+.front-hero::after{content:"THE STONE RETURNS";position:absolute;right:4%;bottom:22px;width:35%;padding-top:9px;border-top:1px solid var(--rule-hard);color:var(--ink-faint);font:300 9px/1 var(--ui);letter-spacing:.22em;text-align:right}
+.front-hero .pu-chip{background:transparent!important;border:0!important;border-bottom:2px solid var(--ink)!important;padding:5px 2px 1px!important;text-transform:lowercase}
+.front-hero .pu-chip + .pu-chip::before{content:"/";margin:0 9px;color:var(--rubric)}
+section{position:relative}
+section::after{content:"";position:absolute;right:0;top:39px;width:34px;border-top:1px solid var(--rule-hard)}
+@media(max-width:760px){.front-hero{padding:32px 24px 250px!important;min-height:0}.front-hero::before{width:210px;right:calc(50% - 105px);top:auto;bottom:30px}.front-hero::after{display:none}.site-main::before{margin-top:-10px}.site-header::before{display:none}}
 </style>
 </helmet>
 
-<div style="position:fixed;inset:-10vh -10vw;z-index:0;pointer-events:none;opacity:var(--glow-o);background:radial-gradient(50vmax 42vmax at 50% 26%, rgba(255,196,112,.16), transparent 70%),radial-gradient(26vmax 22vmax at 50% 14%, rgba(255,214,150,.14), transparent 70%);animation:pu-flicker 7.5s ease-in-out infinite;transition:opacity .5s ease"></div>
-<div style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:var(--vig-o);transition:opacity .5s ease;background:radial-gradient(132% 98% at 50% 32%, transparent 44%, rgba(7,4,2,.30) 74%, rgba(5,3,2,.80) 100%)"></div>
+<div class="site-glow" style="position:fixed;inset:-10vh -10vw;z-index:0;pointer-events:none;opacity:var(--glow-o);background:radial-gradient(50vmax 42vmax at 50% 26%, rgba(255,196,112,.16), transparent 70%),radial-gradient(26vmax 22vmax at 50% 14%, rgba(255,214,150,.14), transparent 70%);animation:pu-flicker 7.5s ease-in-out infinite;transition:opacity .5s ease"></div>
+<div class="site-vignette" style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:var(--vig-o);transition:opacity .5s ease;background:radial-gradient(132% 98% at 50% 32%, transparent 44%, rgba(7,4,2,.30) 74%, rgba(5,3,2,.80) 100%)"></div>
 
-<header style="position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,var(--room) 62%,rgba(0,0,0,0));border-bottom:1px solid var(--room-rule);backdrop-filter:blur(2px)">
+<header class="site-header" style="position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,var(--room) 62%,rgba(0,0,0,0));border-bottom:1px solid var(--room-rule);backdrop-filter:blur(2px)">
   <div style="max-width:1340px;margin:0 auto;padding:0 22px;min-height:64px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap">
     <div style="display:flex;align-items:baseline;gap:11px;min-width:0">
       <svg viewBox="0 0 13 22" style="width:13px;height:22px;flex:none;transform-origin:50% 100%;animation:pu-sway 3.4s ease-in-out infinite"><path d="M6.5 0C4 5 1 7.5 1 13a5.5 5.5 0 0011 0C12 7.5 9 5 6.5 0z" fill="var(--gold-lit)"></path></svg>
@@ -75,9 +110,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible
   <div style="height:2px;background:rgba(217,168,63,.12)"><div ref="{{ barRef }}" style="height:2px;width:0;background:var(--gold-lit)"></div></div>
 </header>
 
-<div style="position:relative;z-index:1;max-width:1340px;margin:0 auto;padding:26px 22px 100px;display:grid;gap:34px;align-items:start;grid-template-columns:{{ gridCols }}">
+<div class="site-layout" style="position:relative;z-index:1;max-width:1340px;margin:0 auto;padding:26px 22px 100px;display:grid;gap:34px;align-items:start;grid-template-columns:{{ gridCols }}">
 
-  <nav style="position:sticky;top:90px;color:var(--room-ink);display:{{ tocDisplay }}">
+  <nav class="site-nav" style="position:sticky;top:90px;color:var(--room-ink);display:{{ tocDisplay }}">
     <div style="margin-bottom:20px;border:1px solid var(--room-rule);display:flex;align-items:center">
       <input type="search" value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search the site" style="flex:1;min-width:0;background:none;border:0;color:var(--room-ink-strong);font-family:var(--ui);font-size:.82rem;padding:9px 11px">
     </div>
@@ -94,7 +129,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible
     </sc-for>
   </nav>
 
-  <main style="min-width:0;background:var(--sheet);color:var(--ink);padding:46px clamp(20px,4vw,58px) 54px;box-shadow:var(--sheet-shadow);transition:background .5s ease;border-top:1px solid rgba(255,255,255,.35)">
+  <main class="site-main" style="min-width:0;background:var(--sheet);color:var(--ink);padding:46px clamp(20px,4vw,58px) 54px;box-shadow:var(--sheet-shadow);transition:background .5s ease;border-top:1px solid rgba(255,255,255,.35)">
 
     <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
       <div>
@@ -115,7 +150,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible
 
     <sc-if value="{{ isFront }}" hint-placeholder-val="{{ true }}">
       <div>
-        <div style="border:1px solid var(--rule-hard);padding:34px 30px;margin-bottom:22px;background:rgba(42,29,18,.03)">
+        <div class="front-hero" style="border:1px solid var(--rule-hard);padding:34px 30px;margin-bottom:22px;background:rgba(42,29,18,.03)">
           <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rubric);margin-bottom:18px">{{ heroKicker }}</p>
           <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ true }}">
             <div>
@@ -370,7 +405,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible
 
   </main>
 
-  <aside style="position:sticky;top:90px;color:var(--room-ink);display:grid;gap:22px">
+  <aside class="site-aside" style="position:sticky;top:90px;color:var(--room-ink);display:grid;gap:22px">
     <sc-if value="{{ hasTerms }}" hint-placeholder-val="{{ false }}">
       <div style="border-top:1px solid var(--room-rule);padding:13px 0 0">
         <p style="font-family:var(--smallcaps);text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--gold-lit);opacity:.85;margin:0 0 10px">Terms in play</p>
